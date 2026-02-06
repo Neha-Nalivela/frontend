@@ -1,0 +1,58 @@
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #d16a8a, #b24f74);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 50px;
+}
+
+.logo {
+  font-weight: bold;
+}
+
+.nav-links span {
+  margin-left: 25px;
+  cursor: pointer;
+}
+
+/* Hero Content */
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 80px;
+}
+
+.left h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.left p {
+  margin-bottom: 30px;
+  max-width: 400px;
+}
+
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 25px;
+  background: #f7b733;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.right-box {
+  width: 250px;
+  height: 250px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  transform: rotate(12deg);
+}

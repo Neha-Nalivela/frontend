@@ -1,23 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Home from "./Home";
+import Upload from "./Upload";
+import Features from "./Features";
 
 function App() {
+  const [page, setPage] = useState("home");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      {page === "home" && (
+        <Home
+          goToUpload={() => setPage("upload")}
+          goToFeatures={() => setPage("features")}
+        />
+      )}
+      {page === "upload" && <Upload goBack={() => setPage("home")} />}
+      {page === "features" && <Features />}
+
+      <div style={{ marginTop: "20px", textAlign: "center" }}>
+        <button onClick={() => setPage("home")}>Home</button>
+        <button onClick={() => setPage("upload")}>Upload</button>
+        <button onClick={() => setPage("features")}>Features</button>
+      </div>
     </div>
   );
 }

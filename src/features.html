@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Styling AI Features</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+  .features { display: flex; justify-content: space-around; padding: 50px; background: #f5f5f5; }
+  .feature-card { background: #fff; padding: 20px; border-radius: 10px; width: 200px; text-align: center; cursor: pointer; transition: 0.3s; }
+  .feature-card:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+  .hidden { display: none; }
+  .section { padding: 50px; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1 style="text-align:center;">Why Choose Styling AI?</h1>
+
+<div class="features">
+  <div class="feature-card" onclick="showSection('analysis')">
+    <img src="camera-icon.png" alt="" width="40"><br>
+    <strong>Instant Analysis</strong>
+  </div>
+  <div class="feature-card" onclick="showSection('colorMatching')">
+    <img src="palette-icon.png" alt="" width="40"><br>
+    <strong>Color Matching</strong>
+  </div>
+  <div class="feature-card" onclick="showSection('productLinks')">
+    <img src="bag-icon.png" alt="" width="40"><br>
+    <strong>Product Links</strong>
+  </div>
+  <div class="feature-card" onclick="showSection('tips')">
+    <img src="star-icon.png" alt="" width="40"><br>
+    <strong>Professional Tips</strong>
+  </div>
+</div>
+
+<!-- Sections -->
+<div id="analysis" class="section hidden">
+  <h2>Upload a Photo</h2>
+  <input type="file" accept="image/*">
+</div>
+
+<div id="colorMatching" class="section hidden">
+  <h2>Pick Your Colors</h2>
+  <input type="color" id="color1" value="#ff0000">
+  <input type="color" id="color2" value="#00ff00">
+  <button onclick="suggestCombination()">Suggest Outfit</button>
+  <p id="suggestion"></p>
+</div>
+
+<div id="productLinks" class="section hidden">
+  <h2>Recommended Products</h2>
+  <ul>
+    <li><a href="https://example.com/product1" target="_blank">Product 1</a></li>
+    <li><a href="https://example.com/product2" target="_blank">Product 2</a></li>
+  </ul>
+</div>
+
+<div id="tips" class="section hidden">
+  <h2>Styling Tips</h2>
+  <p>Here are some professional styling tips...</p>
+</div>
+
+<script>
+function showSection(sectionId) {
+  document.querySelectorAll('.section').forEach(sec => sec.classList.add('hidden'));
+  document.getElementById(sectionId).classList.remove('hidden');
+}
+
+function suggestCombination() {
+  const color1 = document.getElementById('color1').value;
+  const color2 = document.getElementById('color2').value;
+  // This is a placeholder. You can integrate AI here later
+  document.getElementById('suggestion').innerText = `Suggested outfit: Combine ${color1} with ${color2}.`;
+}
+</script>
+
+</body>
+</html>
